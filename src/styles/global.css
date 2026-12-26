@@ -1,0 +1,68 @@
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+img, canvas { display: block; max-width: 100%; }
+ul { padding: 0; list-style: none; }
+
+/* Design tokens */
+:root {
+	--bg: #f1f1ed;
+	--ink: #141412;
+	--accent: #007443;
+
+	/* Afgeleid van de drie kleuren hierboven, dus kleuren vanzelf mee */
+	--soft: color-mix(in srgb, var(--ink) 8%, var(--bg));
+	--line: color-mix(in srgb, var(--ink) 22%, var(--bg));
+	--muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
+
+	--display: var(--font-archivo);
+	--body: var(--font-instrument);
+
+	--pad: 1.25rem;
+	--gap: 1.5rem;
+
+	@media (min-width: 768px) {
+		--pad: 2.5rem;
+		--gap: 2.5rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
+
+	&[data-dark] {
+		--bg: #0d0d0c;
+		--ink: #f3f3ef;
+		--accent: #2fd58b;
+	}
+}
+
+/* Basis */
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 1.0625rem/1.55 var(--body);
+	overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+	font-family: var(--display);
+	font-weight: 800;
+	font-stretch: 75%;
+	text-wrap: balance;
+}
+
+a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: .25em;
+
+	&:hover { color: var(--accent); }
+}
+
+:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 4px;
+}

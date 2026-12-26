@@ -1,16 +1,23 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Mete Sariguney | Front-end designer & developer"
+	description="Portfolio van Mete Sariguney, front-end designer & developer. Ik ontwerp en bouw websites die goed werken en leuk zijn om te gebruiken."
+>
+	<main id="top">
+		<section>
+			<h1>Mete Sariguney</h1>
+		</section>
+		<section id="over-mij">
+			<h2>Over mij</h2>
+		</section>
+		<section id="projecten">
+			<h2>Projecten</h2>
+		</section>
+		<section id="contact">
+			<h2>Laten we kennismaken</h2>
+		</section>
+	</main>
+</BaseLayout>
