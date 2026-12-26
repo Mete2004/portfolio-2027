@@ -1,0 +1,244 @@
+---
+interface Props {
+	links: { href: string; label: string }[];
+}
+
+const { links } = Astro.props;
+
+const connect = [
+	{ href: 'mailto:metekaansariguney58@gmail.com', label: 'E-mail' },
+	{ href: 'https://www.linkedin.com/in/mete-sariguney/', label: 'LinkedIn' },
+	{ href: 'https://github.com/Mete2004', label: 'GitHub' },
+];
+---
+
+<button class="button open" type="button" aria-label="Menu openen" aria-haspopup="dialog">
+	<span></span><span></span>
+</button>
+
+<dialog aria-label="Menu">
+	<button class="button close" type="button" aria-label="Menu sluiten" autofocus>
+		<span></span><span></span>
+	</button>
+	<div class="panel">
+		<div class="content">
+			<a class="name" href="#top">Mete Sariguney</a>
+			<nav aria-label="Hoofdmenu">
+				<ul class="links">
+					{links.map(({ href, label }) => <li><a class="sweep" href={href}>{label}</a></li>)}
+				</ul>
+			</nav>
+			<ul class="connect">
+				{connect.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+			</ul>
+		</div>
+	</div>
+</dialog>
+
+<script>
+	const menu = document.querySelector<HTMLDialogElement>('header dialog')!;
+	const openButton = document.querySelector<HTMLButtonElement>('header .open')!;
+
+	openButton.addEventListener('click', () => {
+		// Al iets gescrold? Dan begint het kruis op de plek waar de knop nu staat
+		const top = openButton.closest('header')!.getBoundingClientRect().top;
+		menu.style.setProperty('--from', `${top}px`);
+		menu.showModal();
+	});
+
+	menu.addEventListener('click', (event) => {
+		if ((event.target as Element).closest('a, .close')) menu.close();
+	});
+
+	// Wordt het scherm breed genoeg voor het gewone menu, dan sluit dit menu
+	matchMedia('(min-width: 768px)').addEventListener('change', ({ matches }) => {
+		if (matches) menu.close();
+	});
+</script>
+
+<style>
+	/* De twee streepjes */
+	.button {
+		display: none;
+		position: relative;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-right: -.625rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+
+		@media (max-width: 767.98px) and (scripting: enabled) { display: block; }
+
+		& span {
+			position: absolute;
+			left: .625rem;
+			right: .625rem;
+			top: calc(50% - 1.5px);
+			height: 3px;
+			background: currentColor;
+
+			&:first-child { translate: 0 -4.5px; rotate: 0deg; }
+			&:last-child { translate: 0 4.5px; rotate: 0deg; }
+		}
+	}
+
+	/* Het menu is altijd donker */
+	dialog {
+		--bg: #0d0d0c;
+		--ink: #f3f3ef;
+		--accent: #2fd58b;
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		padding: 0;
+		border: 0;
+		overflow: clip;
+		background: none;
+		color: var(--ink);
+		font-size: 1.0625rem;
+
+		&::backdrop { background: transparent; }
+	}
+
+	:global(html:has(dialog[open])) { overflow: hidden; }
+
+	/* Het paneel schuift van rechts in beeld, met een rand van puntjes voorop */
+	.panel {
+		position: relative;
+		height: 100%;
+		background: var(--bg);
+		translate: calc(100% + 98px) 0;
+
+		dialog[open] & { translate: 0 0; }
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0 calc(100% - 1px) 0 auto; /* 1px overlap, anders zie je een naad */
+			width: 98px;
+			/* Zeven kolommen: hoe verder van het paneel, hoe kleiner de puntjes */
+			background-image:
+				radial-gradient(circle, var(--bg) 11px, transparent 11.6px),
+				radial-gradient(circle, var(--bg) 8.9px, transparent 9.5px),
+				radial-gradient(circle, var(--bg) 7.5px, transparent 8.1px),
+				radial-gradient(circle, var(--bg) 6px, transparent 6.6px),
+				radial-gradient(circle, var(--bg) 4.6px, transparent 5.2px),
+				radial-gradient(circle, var(--bg) 3.1px, transparent 3.7px),
+				radial-gradient(circle, var(--bg) 1.7px, transparent 2.3px);
+			background-position: 84px 0, 70px 0, 56px 0, 42px 0, 28px 0, 14px 0, 0 0;
+			background-size: 14px 14px;
+			background-repeat: repeat-y;
+		}
+	}
+
+	.content {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: .8125rem var(--pad) 2rem;
+		overflow: auto;
+	}
+
+	.name {
+		align-self: start;
+		flex: none;
+		line-height: 2.75rem;
+		text-decoration: none;
+	}
+
+	.links {
+		padding-block: 3rem 2rem;
+		font: 800 clamp(2.75rem, 15vw, 5rem)/1.05 var(--display);
+
+		& a {
+			display: inline-block;
+			padding-block: .06em;
+		}
+	}
+
+	.connect {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .25rem 1.5rem;
+		margin-top: auto;
+		padding-top: 1rem;
+		border-top: 1px solid color-mix(in srgb, var(--ink) 22%, var(--bg));
+
+		& a { display: inline-block; padding-block: .5rem; }
+	}
+
+	/* De knop staat stil boven het paneel, zodat je de streepjes naar een kruis ziet draaien */
+	.close {
+		position: absolute;
+		z-index: 1;
+		top: .8125rem;
+		right: var(--pad);
+		color: #141412;
+		translate: 0 var(--from, 0px);
+
+		dialog[open] & {
+			color: var(--ink);
+			translate: 0 0;
+
+			& span:first-child { translate: 0 0; rotate: 45deg; }
+			& span:last-child { translate: 0 0; rotate: -45deg; }
+		}
+	}
+
+	button:has(+ dialog[open]) { opacity: 0; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		dialog { transition: display .6s allow-discrete, overlay .6s allow-discrete; }
+		.panel { transition: translate .6s cubic-bezier(.7, 0, .2, 1); }
+
+		/* De knop kleurt om op het moment dat de rand eronderdoor gaat */
+		.close {
+			transition: translate .4s ease, color .08s linear .36s;
+
+			dialog[open] & { transition-delay: 0s, .18s; }
+
+			& span { transition: translate .6s cubic-bezier(.5, 0, .2, 1), rotate .6s cubic-bezier(.5, 0, .2, 1); }
+		}
+
+		/* De knop in de header komt pas terug als het menu helemaal weg is */
+		.open {
+			transition: opacity 0s .58s;
+
+			&:has(+ dialog[open]) { transition-delay: 0s; }
+		}
+
+		/* De naam verschijnt pas als het paneel stilstaat, anders schuift hij door het kruis */
+		.name {
+			opacity: 0;
+			transition: opacity .1s ease;
+
+			dialog[open] & { opacity: 1; transition: opacity .3s ease .45s; }
+		}
+
+		/* De links komen na elkaar binnen */
+		.links li, .connect { transition: translate .5s cubic-bezier(.2, .7, .2, 1), opacity .4s ease; }
+
+		dialog[open] {
+			& .links li { transition-delay: .3s; }
+			& .links li:nth-child(2) { transition-delay: .37s; }
+			& .links li:nth-child(3) { transition-delay: .44s; }
+			& .connect { transition-delay: .55s; }
+		}
+	}
+
+	/* Hier begint de animatie als het menu opengaat */
+	@starting-style {
+		dialog[open] .panel { translate: calc(100% + 98px) 0; }
+		dialog[open] .name { opacity: 0; }
+		dialog[open] .close { color: #141412; translate: 0 var(--from, 0px); }
+		dialog[open] .close span:first-child { translate: 0 -4.5px; rotate: 0deg; }
+		dialog[open] .close span:last-child { translate: 0 4.5px; rotate: 0deg; }
+		dialog[open] .links li, dialog[open] .connect { translate: 4rem 0; opacity: 0; }
+	}
+</style>

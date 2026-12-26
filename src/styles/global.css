@@ -66,3 +66,21 @@ a {
 	outline: 3px solid var(--accent);
 	outline-offset: 4px;
 }
+
+/* Groene veeg: het groen schuift van links naar rechts door de letters */
+.sweep {
+	background: linear-gradient(90deg, var(--accent) 50%, var(--ink) 50%) 100% 0 / 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	text-decoration: none;
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background-position .5s cubic-bezier(.3, .7, .2, 1), scale .5s cubic-bezier(.3, .7, .2, 1);
+	}
+
+	&:hover, &:focus-visible, &:active {
+		background-position: 0 0;
+		color: transparent;
+	}
+}
