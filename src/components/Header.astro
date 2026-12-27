@@ -1,21 +1,17 @@
 ---
 import MobileMenu from './MobileMenu.astro';
-
-const links = [
-	{ href: '#over-mij', label: 'Over mij' },
-	{ href: '#projecten', label: 'Projecten' },
-	{ href: '#contact', label: 'Contact' },
-];
 ---
 
 <header>
 	<a class="logo sweep" href="#top">Mete Sariguney</a>
 	<nav aria-label="Hoofdmenu">
 		<ul>
-			{links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+			<li><a href="#over-mij">Over mij</a></li>
+			<li><a href="#projecten">Projecten</a></li>
+			<li><a href="#contact">Contact</a></li>
 		</ul>
 	</nav>
-	<MobileMenu links={links} />
+	<MobileMenu />
 </header>
 
 <style>
