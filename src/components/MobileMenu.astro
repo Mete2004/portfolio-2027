@@ -60,7 +60,7 @@
 		color: inherit;
 		cursor: pointer;
 
-		@media (max-width: 767.98px) and (scripting: enabled) { display: block; }
+		@media (width < 768px) and (scripting: enabled) { display: block; }
 
 		& span {
 			position: absolute;
@@ -110,7 +110,9 @@
 		&::before {
 			content: "";
 			position: absolute;
-			inset: 0 calc(100% - 1px) 0 auto; /* 1px overlap, anders zie je een naad */
+			top: 0;
+            bottom: 0;
+            right: calc(100% - 1px); /* 1px overlap, anders zie je een naad */
 			width: 98px;
 			/* Zeven kolommen: hoe verder van het paneel, hoe kleiner de puntjes */
 			background-image:

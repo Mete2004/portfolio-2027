@@ -29,7 +29,7 @@ import MobileMenu from './MobileMenu.astro';
 		@media (min-width: 768px) { font-size: 1rem; }
 
 		/* Alleen met JavaScript komt het hamburgermenu in plaats van de links */
-		@media (max-width: 767.98px) and (scripting: enabled) {
+		@media (width < 768px) and (scripting: enabled) {
 			align-items: center;
 			padding-block: .8125rem;
 		}
@@ -41,11 +41,11 @@ import MobileMenu from './MobileMenu.astro';
 
 		&:hover, &:focus-visible { scale: 1.08; }
 
-		@media (max-width: 767.98px) and (scripting: enabled) { font-size: 1rem; }
+		@media (width < 768px) and (scripting: enabled) { font-size: 1rem; }
 	}
 
 	nav {
-		@media (max-width: 767.98px) and (scripting: enabled) { display: none; }
+		@media (width < 768px) and (scripting: enabled) { display: none; }
 
 		& ul {
 			display: flex;
