@@ -105,14 +105,12 @@
 		background: var(--bg);
 		translate: calc(100% + 98px) 0;
 
-		dialog[open] & { translate: 0 0; }
-
 		&::before {
 			content: "";
 			position: absolute;
 			top: 0;
-            bottom: 0;
-            right: calc(100% - 1px); /* 1px overlap, anders zie je een naad */
+			bottom: 0;
+			right: calc(100% - 1px); /* 1px overlap, anders zie je een naad */
 			width: 98px;
 			/* Zeven kolommen: hoe verder van het paneel, hoe kleiner de puntjes */
 			background-image:
@@ -127,6 +125,11 @@
 			background-size: 14px 14px;
 			background-repeat: repeat-y;
 		}
+	}
+
+	/* Menu open: het paneel staat in beeld */
+	dialog[open] .panel {
+		translate: 0 0;
 	}
 
 	.content {
@@ -176,55 +179,81 @@
 		right: var(--pad);
 		color: #141412;
 		translate: 0 var(--from, 0px);
-
-		dialog[open] & {
-			color: var(--ink);
-			translate: 0 0;
-
-			& span:first-child { translate: 0 0; rotate: 45deg; }
-			& span:last-child { translate: 0 0; rotate: -45deg; }
-		}
 	}
 
-	button:has(+ dialog[open]) { opacity: 0; }
+	/* Menu open: de streepjes worden een kruis */
+	dialog[open] .close {
+		color: var(--ink);
+		translate: 0 0;
+	}
+
+	dialog[open] .close span:first-child {
+		translate: 0 0;
+		rotate: 45deg;
+	}
+
+	dialog[open] .close span:last-child {
+		translate: 0 0;
+		rotate: -45deg;
+	}
+
+	/* Menu open: verberg de hamburgerknop die ervoor staat */
+	.open:has(+ dialog[open]) {
+		opacity: 0;
+	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		dialog { transition: display .6s allow-discrete, overlay .6s allow-discrete; }
-		.panel { transition: translate .6s cubic-bezier(.7, 0, .2, 1); }
+		dialog {
+			transition: display .6s allow-discrete, overlay .6s allow-discrete;
+		}
+
+		.panel {
+			transition: translate .6s cubic-bezier(.7, 0, .2, 1);
+		}
 
 		/* De knop kleurt om op het moment dat de rand eronderdoor gaat */
 		.close {
 			transition: translate .4s ease, color .08s linear .36s;
-
-			dialog[open] & { transition-delay: 0s, .18s; }
-
-			& span { transition: translate .6s cubic-bezier(.5, 0, .2, 1), rotate .6s cubic-bezier(.5, 0, .2, 1); }
 		}
 
-		/* De knop in de header komt pas terug als het menu helemaal weg is */
+		dialog[open] .close {
+			transition: translate .4s ease, color .08s linear .18s;
+		}
+
+		.close span {
+			transition: translate .6s cubic-bezier(.5, 0, .2, 1), rotate .6s cubic-bezier(.5, 0, .2, 1);
+		}
+
+		/* Sluiten: de hamburgerknop komt pas terug als het menu helemaal weg is */
 		.open {
 			transition: opacity 0s .58s;
-
-			&:has(+ dialog[open]) { transition-delay: 0s; }
 		}
 
-		/* De naam verschijnt pas als het paneel stilstaat, anders schuift hij door het kruis */
+		/* Openen: de hamburgerknop verdwijnt meteen */
+		.open:has(+ dialog[open]) {
+			transition: opacity 0s;
+		}
+
+		/* De naam verschijnt pas als het paneel bijna stilstaat, anders schuift hij door het kruis */
 		.name {
 			opacity: 0;
 			transition: opacity .1s ease;
+		}
 
-			dialog[open] & { opacity: 1; transition: opacity .3s ease .45s; }
+		dialog[open] .name {
+			opacity: 1;
+			transition: opacity .3s ease .45s;
 		}
 
 		/* De links komen na elkaar binnen */
-		.links li, .connect { transition: translate .5s cubic-bezier(.2, .7, .2, 1), opacity .4s ease; }
-
-		dialog[open] {
-			& .links li { transition-delay: .3s; }
-			& .links li:nth-child(2) { transition-delay: .37s; }
-			& .links li:nth-child(3) { transition-delay: .44s; }
-			& .connect { transition-delay: .55s; }
+		.links li, .connect {
+			transition: translate .5s cubic-bezier(.2, .7, .2, 1), opacity .4s ease;
 		}
+
+		dialog[open] .links li { transition-delay: .3s; }
+		dialog[open] .links li:nth-child(2) { transition-delay: .37s; }
+		dialog[open] .links li:nth-child(3) { transition-delay: .44s; }
+		dialog[open] .connect { transition-delay: .55s; }
 	}
 
 	/* Hier begint de animatie als het menu opengaat */
