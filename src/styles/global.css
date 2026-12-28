@@ -88,3 +88,47 @@ a {
 		color: transparent;
 	}
 }
+
+/* Secties: Over mij, Projecten en Contact staan op één lijn */
+.section {
+	padding: 5rem var(--pad);
+
+	@media (min-width: 768px) {
+		padding-inline: calc(var(--pad) + 2.2vw);
+	}
+}
+
+.section-title {
+	margin-bottom: 2.5rem;
+	font-size: clamp(2.75rem, 2rem + 3.2vw, 5rem);
+	line-height: .9;
+}
+
+/* Tags: bij Over mij en bij de projecten */
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+
+	& li {
+		padding: .375rem .75rem;
+		border: 1px solid var(--line);
+		font-weight: 600;
+		font-size: .9375rem;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: translate .25s ease, rotate .25s ease, background-color .25s ease, color .25s ease;
+		}
+
+		&:hover {
+			background-color: var(--accent);
+			border-color: var(--accent);
+			color: var(--bg);
+			translate: 0 -3px;
+			rotate: -2deg;
+		}
+
+		/* Om en om de andere kant op */
+		&:nth-child(even):hover { rotate: 2deg; }
+	}
+}

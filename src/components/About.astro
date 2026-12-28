@@ -1,0 +1,148 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/mete.jpg';
+---
+
+<section class="section" id="over-mij">
+	<h2 class="section-title">Over mij</h2>
+	<div class="columns">
+		<Picture
+			class="photo"
+			src={photo}
+			formats={['avif', 'webp']}
+			alt="Portret van Mete"
+			widths={[400, 800, 1242]}
+			sizes="(min-width: 768px) 40vw, 100vw"
+		/>
+		<div class="text">
+			<p class="intro"><span>Ik ben Mete, front-end designer en developer.</span> Ik bedenk graag digitale oplossingen en geef ze een creatieve draai. Een website moet duidelijk zijn en voor iedereen werken, maar ook gewoon fijn zijn om te gebruiken.</p>
+			<p class="more">Omdat ik zowel ontwerp als bouw, denk ik bij een design al na over de code, en let ik bij het bouwen op de details van het design.</p>
+
+			<h3>Hoe ik bouw</h3>
+			<ul class="values">
+				<li><strong>Creatief</strong> <span>Met animaties die iets toevoegen.</span></li>
+				<li><strong>Toegankelijk</strong> <span>Ook met toetsenbord en screenreader.</span></li>
+				<li><strong>Responsive</strong> <span>Van kleine telefoon tot breed scherm.</span></li>
+				<li><strong>Snel</strong> <span>Lichte pagina's die vlot laden.</span></li>
+				<li><strong>Betrouwbaar</strong> <span>De basis werkt ook zonder JavaScript.</span></li>
+				<li><strong>Gebruiksvriendelijk</strong> <span>Duidelijk zonder dat je hoeft te zoeken.</span></li>
+				<li><strong>Gestructureerd</strong> <span>Nette code in herbruikbare componenten.</span></li>
+				<li><strong>Getest</strong> <span>Op echte telefoons en in meerdere browsers.</span></li>
+			</ul>
+
+			<h3>Waarmee ik werk</h3>
+			<ul class="tags">
+				<li>UI-design</li>
+				<li>UX-design</li>
+				<li>Figma</li>
+				<li>HTML</li>
+				<li>CSS</li>
+				<li>JavaScript</li>
+				<li>SvelteKit</li>
+				<li>Astro</li>
+				<li>11ty</li>
+				<li>GSAP</li>
+				<li>Node.js</li>
+				<li>Express</li>
+				<li>Liquid</li>
+				<li>Directus</li>
+				<li>Git</li>
+				<li>GitHub</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Mobiel onder elkaar, vanaf 768px de foto links en de tekst rechts */
+	.columns {
+		display: grid;
+		gap: 2.5rem;
+
+		@media (min-width: 768px) {
+			grid-template-columns: 5fr 7fr;
+			column-gap: clamp(2.5rem, 6vw, 5rem);
+			align-items: start;
+		}
+	}
+
+	/* Blijft in beeld terwijl je langs de tekst scrolt */
+	picture {
+		@media (min-width: 768px) {
+			position: sticky;
+			top: 2rem;
+		}
+	}
+
+	.photo {
+		width: 100%;
+		height: auto;
+		max-height: 80svh;
+		aspect-ratio: 4 / 5; /* houdt de plek vrij, zodat er niets verspringt */
+		object-fit: cover; /* snijdt bij in plaats van uit te rekken */
+	}
+
+	.text { max-width: 36rem; } /* korte regels lezen prettiger */
+
+	.intro {
+		font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+		line-height: 1.3;
+		text-wrap: pretty;
+
+		/* De eerste zin krijgt een eigen regel */
+		& span {
+			@media (min-width: 768px) { display: block; }
+		}
+	}
+
+	.more {
+		max-width: 34rem;
+		margin-top: 1.5rem;
+		color: var(--muted);
+	}
+
+	h3 {
+		margin: 3rem 0 1rem;
+		font-size: 1.375rem;
+		line-height: 1;
+	}
+
+	/* Twee kolommen als er per kolom minstens 13rem plek is, anders één */
+	.values {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		column-gap: 1.5rem;
+
+		& li {
+			display: grid;
+			align-content: start;
+			gap: .25rem;
+			padding: .875rem 0 1.25rem;
+			/* Twee lijnen bovenaan: groen (nog 0 breed) over grijs */
+			background-image:
+				linear-gradient(var(--accent), var(--accent)),
+				linear-gradient(var(--line), var(--line));
+			background-size: 0 2px, 100% 1px;
+			background-repeat: no-repeat;
+
+			@media (prefers-reduced-motion: no-preference) {
+				transition: background-size .5s cubic-bezier(.3, .7, .2, 1);
+			}
+
+			&:hover { background-size: 100% 2px, 100% 1px; }
+		}
+
+		& strong {
+			font-family: var(--display);
+			font-weight: 800;
+			font-size: 1.375rem;
+			line-height: 1.1;
+		}
+
+		& span {
+			color: var(--muted);
+			font-size: 1rem;
+			line-height: 1.4;
+		}
+	}
+</style>
