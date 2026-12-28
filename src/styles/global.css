@@ -4,6 +4,23 @@
 img, canvas { display: block; max-width: 100%; }
 ul { padding: 0; list-style: none; }
 
+/* Lettertypes */
+/* Naam en titels: smal en extra vet */
+@font-face {
+	font-family: "Archivo";
+	src: url("/fonts/archivo.woff2") format("woff2");
+	font-weight: 800;
+	font-display: swap;
+}
+
+/* Lopende tekst, knoppen en menu: normaal (400) tot halfvet (600) */
+@font-face {
+	font-family: "Instrument Sans";
+	src: url("/fonts/instrument-sans.woff2") format("woff2");
+	font-weight: 400 600;
+	font-display: swap;
+}
+
 /* Design tokens */
 :root {
 	--bg: #f1f1ed;
@@ -15,8 +32,8 @@ ul { padding: 0; list-style: none; }
 	--line: color-mix(in srgb, var(--ink) 22%, var(--bg));
 	--muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
 
-	--display: var(--font-archivo);
-	--body: var(--font-instrument);
+	--display: "Archivo", "Arial Narrow", sans-serif;
+	--body: "Instrument Sans", system-ui, sans-serif;
 
 	--pad: 1.25rem;
 	--gap: 1.5rem;
