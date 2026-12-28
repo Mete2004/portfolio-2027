@@ -149,3 +149,11 @@ a {
 		&:nth-child(even):hover { rotate: 2deg; }
 	}
 }
+
+/* Grootte van de groene puntjes, bij de knop en de projecten.
+   Vertelt de browser dat het een percentage is, anders kan hij het niet animeren */
+@property --dot {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 0%;
+}

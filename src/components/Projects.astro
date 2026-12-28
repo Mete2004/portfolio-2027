@@ -1,0 +1,87 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import snappthisDesktop from '../assets/projects/snappthis-desktop.jpg';
+import snappthisMobile from '../assets/projects/snappthis-mobiel.jpg';
+import snappthisLongpress from '../assets/projects/snappthis-longpress.jpg';
+import mekaDesktop from '../assets/projects/meka-desktop.jpg';
+import mekaMobile from '../assets/projects/meka-mobiel.jpg';
+import buurtcampusDesktop from '../assets/projects/buurtcampus-desktop.jpg';
+import buurtcampusMobile from '../assets/projects/buurtcampus-mobiel.jpg';
+import buurtcampusComments from '../assets/projects/buurtcampus-reacties.jpg';
+---
+
+<section class="section" id="projecten">
+	<h2 class="section-title">Projecten</h2>
+	<div class="grid">
+		<ProjectCard
+			title="SnappThis"
+			text="Een webapp waarin studenten en docenten samen fotomindmaps maken. Ik ontwierp en bouwde mee in een team, en maakte onder andere de long press die het groepsmenu opent, ook op de iPhone."
+			tags={['SvelteKit', 'CSS', 'JavaScript', 'Directus']}
+			site="https://snappthis-dev.netlify.app"
+			code="https://github.com/fdnd-agency/snappthis"
+			desktop={snappthisDesktop}
+			mobile={snappthisMobile}
+			extra={snappthisLongpress}
+			extraAlt="Groepenlijst op mobiel met het menu dat opent na lang indrukken"
+		/>
+		<ProjectCard
+			title="Meka Studio"
+			text="Een website voor een studio in webdesign en development, nog in ontwikkeling. Het ontwerp en de code heb ik zelf gemaakt."
+			tags={['Astro', 'CSS', 'JavaScript']}
+			site="https://mesa-studio.netlify.app"
+			desktop={mekaDesktop}
+			mobile={mekaMobile}
+		/>
+		<ProjectCard
+			title="Buurtcampuskrant"
+			text="Een digitale krant met verhalen uit de wijken van de Buurtcampus. Voor dit schoolproject ontwierp en bouwde ik mijn eigen versie, waarin je artikelen filtert en reacties plaatst."
+			tags={['Node.js', 'Express', 'Liquid', 'CSS', 'JavaScript', 'Directus']}
+			site="https://user-experience-enhanced-website-7oxc.onrender.com"
+			code="https://github.com/Mete2004/user-experience-enhanced-website"
+			desktop={buurtcampusDesktop}
+			mobile={buurtcampusMobile}
+			extra={buurtcampusComments}
+			extraAlt="Reactieformulier onder een artikel op mobiel"
+		/>
+		<div class="more">
+			<h3>Meer op GitHub</h3>
+			<p>Daar staan ook mijn andere projecten en experimenten.</p>
+			<a href="https://github.com/Mete2004">Bekijk mijn GitHub</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Mobiel onder elkaar, vanaf 800px twee naast elkaar */
+	.grid {
+		display: grid;
+		gap: 4rem var(--gap);
+
+		@media (min-width: 800px) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	/* Vierde plek, tot er een nieuw project is */
+	.more {
+		display: grid;
+		align-content: end;
+		align-self: start;
+		justify-items: start;
+		gap: .75rem;
+		aspect-ratio: 4 / 3;
+		padding: 1.5rem;
+		border: 1px solid var(--line);
+
+		& h3 {
+			font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+			line-height: 1;
+		}
+
+		& a {
+			margin-top: 1rem;
+			padding: .5rem 0;
+			font-weight: 600;
+		}
+	}
+</style>

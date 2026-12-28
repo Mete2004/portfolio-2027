@@ -1,0 +1,134 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+	title: string;
+	text: string;
+	tags: string[];
+	site: string;
+	code?: string;
+	desktop: ImageMetadata;
+	mobile: ImageMetadata;
+	extra?: ImageMetadata;
+	extraAlt?: string;
+}
+
+const { title, text, tags, site, code, desktop, mobile, extra, extraAlt = '' } = Astro.props;
+---
+
+<article class="card">
+	<div class="media">
+		<Picture
+			class="desktop"
+			src={desktop}
+			formats={['avif', 'webp']}
+			alt={`Homepagina van ${title} op desktop`}
+			widths={[400, 800, 1200]}
+			sizes="(min-width: 800px) 38vw, 75vw"
+		/>
+		{extra && (
+			<Picture
+				class="phone extra"
+				src={extra}
+				formats={['avif', 'webp']}
+				alt={extraAlt}
+				widths={[120, 240, 480]}
+				sizes="(min-width: 800px) 11vw, 22vw"
+			/>
+		)}
+		<Picture
+			class="phone"
+			src={mobile}
+			formats={['avif', 'webp']}
+			alt={`Homepagina van ${title} op mobiel`}
+			widths={[120, 240, 480]}
+			sizes="(min-width: 800px) 11vw, 22vw"
+		/>
+	</div>
+	<h3>{title}</h3>
+	<p class="text">{text}</p>
+	<ul class="tags" aria-label="Technieken">
+		{tags.map((tag) => <li>{tag}</li>)}
+	</ul>
+	<p class="links">
+		<a href={site} aria-label={`Site van ${title}`}>Site</a>
+		{code && <a href={code} aria-label={`Code van ${title}`}>Code</a>}
+	</p>
+</article>
+
+<style>
+	/* Vlak met groene puntjes, met de screenshots erop */
+	.media {
+		--dot: 11%;
+		position: relative;
+		aspect-ratio: 4 / 3; /* houdt de plek vrij, zodat er niets verspringt */
+		overflow: hidden;
+		background-color: var(--soft);
+		background-image: radial-gradient(circle, var(--accent) var(--dot), transparent calc(var(--dot) + 4%));
+		background-size: 14px 14px;
+		background-position: center;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: --dot .4s ease;
+		}
+
+		& img {
+			position: absolute;
+			height: auto;
+			outline: 1px solid rgb(255 255 255 / .22);
+			box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .45);
+
+			@media (prefers-reduced-motion: no-preference) {
+				transition: translate .4s ease;
+			}
+		}
+
+		& .desktop {
+			top: 11%;
+			left: 7%;
+			width: 80%;
+			border-radius: .375rem;
+		}
+
+		& .phone {
+			right: 5%;
+			bottom: 6%;
+			width: 23%;
+			border: 3px solid #0d0d0c;
+			border-radius: .875rem;
+		}
+
+		/* Tweede telefoon: links van de eerste, loopt onder het vlak uit */
+		& .extra {
+			right: 31%;
+			bottom: -8%;
+		}
+	}
+
+	/* De puntjes groeien en de telefoons komen omhoog */
+	.card:hover {
+		& .media { --dot: 26%; }
+		& .phone { translate: 0 -8px; }
+	}
+
+	h3 {
+		margin: 1.25rem 0 .75rem;
+		font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+		line-height: 1;
+	}
+
+	.text {
+		max-width: 36rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1.5rem;
+		margin-top: 1rem;
+		font-weight: 600;
+
+		& a { padding: .5rem 0; }
+	}
+</style>
