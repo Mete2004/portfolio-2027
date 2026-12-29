@@ -36,9 +36,21 @@
 		menu.showModal();
 	});
 
-	menu.addEventListener('click', (event) => {
-		if ((event.target as Element).closest('a, .close')) menu.close();
-	});
+	// Houdt het menu nog 0,6 seconde in beeld, zodat het paneel kan wegschuiven
+    function slideOut() {
+        menu.classList.add('closing');
+        setTimeout(() => menu.classList.remove('closing'), 600);
+    }
+
+    menu.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a, .close')) {
+            slideOut();
+            menu.close();
+        }
+    });
+
+    // Escape sluit het menu vanzelf
+    menu.addEventListener('cancel', slideOut);
 
 	// Wordt het scherm breed genoeg voor het gewone menu, dan sluit dit menu
 	matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
@@ -204,9 +216,9 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		dialog {
-			transition: display .6s allow-discrete, overlay .6s allow-discrete;
-		}
+		dialog.closing {
+            display: block;
+        }
 
 		.panel {
 			transition: translate .6s cubic-bezier(.7, 0, .2, 1);
@@ -226,10 +238,8 @@
 		}
 
 		/* Sluiten: de hamburgerknop komt pas terug als het menu helemaal weg is */
-		@supports (transition-behavior: allow-discrete) {
-            .open {
-                transition: opacity 0s .58s;
-            }
+		.open {
+            transition: opacity 0s .58s;
         }
 
 		/* Openen: de hamburgerknop verdwijnt meteen */
