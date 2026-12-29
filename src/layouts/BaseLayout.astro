@@ -25,6 +25,8 @@ const { title, description } = Astro.props;
 			if (performance.getEntriesByType('navigation')[0].type === 'reload') {
 				history.scrollRestoration = 'manual';
 				history.replaceState(null, '', location.pathname);
+				
+				addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
 			}
 		</script>
 	</head>

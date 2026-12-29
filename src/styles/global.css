@@ -21,6 +21,24 @@ ul { padding: 0; list-style: none; }
 	font-display: swap;
 }
 
+@property --bg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #f1f1ed;
+}
+
+@property --ink {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #141412;
+}
+
+@property --accent {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #007443;
+}
+
 /* Design tokens */
 :root {
 	--bg: #f1f1ed;
@@ -45,6 +63,7 @@ ul { padding: 0; list-style: none; }
 
 	@media (prefers-reduced-motion: no-preference) {
 		scroll-behavior: smooth;
+		transition: --bg .6s ease, --ink .6s ease, --accent .6s ease;
 	}
 
 	&[data-dark] {
@@ -134,7 +153,7 @@ a {
 		font-size: .9375rem;
 
 		@media (prefers-reduced-motion: no-preference) {
-			transition: translate .25s ease, rotate .25s ease, background-color .25s ease, color .25s ease;
+			transition: translate .25s ease, rotate .25s ease, background-color .25s ease;
 		}
 
 		&:hover {
