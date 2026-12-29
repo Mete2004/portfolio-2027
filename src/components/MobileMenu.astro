@@ -2,8 +2,8 @@
 	<span></span><span></span>
 </button>
 
-<dialog aria-label="Menu">
-	<button class="button close" type="button" aria-label="Menu sluiten" autofocus>
+<dialog aria-label="Menu" autofocus>
+	<button class="button close" type="button" aria-label="Menu sluiten">
 		<span></span><span></span>
 	</button>
 	<div class="panel">
@@ -92,6 +92,7 @@
 		background: none;
 		color: var(--ink);
 		font-size: 1.0625rem;
+        outline: none;
 
 		&::backdrop { background: transparent; }
 	}
@@ -213,7 +214,7 @@
 
 		/* De knop kleurt om op het moment dat de rand eronderdoor gaat */
 		.close {
-			transition: translate .4s ease, color .08s linear .36s;
+			transition: translate .4s ease, color .08s linear .3s;
 		}
 
 		dialog[open] .close {
@@ -225,9 +226,11 @@
 		}
 
 		/* Sluiten: de hamburgerknop komt pas terug als het menu helemaal weg is */
-		.open {
-			transition: opacity 0s .58s;
-		}
+		@supports (transition-behavior: allow-discrete) {
+            .open {
+                transition: opacity 0s .58s;
+            }
+        }
 
 		/* Openen: de hamburgerknop verdwijnt meteen */
 		.open:has(+ dialog[open]) {

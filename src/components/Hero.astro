@@ -78,9 +78,17 @@
 			transition: --dot .45s ease-out;
 		}
 
-		&:hover, &:focus-visible {
-			--dot: 100%;
-			color: var(--bg);
-		}
+		&:focus-visible {
+            --dot: 100%;
+        }
+
+        /* Alleen met een muis, anders blijft de knop groen na een tik */
+        &:hover {
+            color: var(--bg);
+
+            @media (hover: hover) {
+                --dot: 100%;
+            }
+        }
 	}
 </style>
