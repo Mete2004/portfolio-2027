@@ -1,5 +1,5 @@
 <section class="section contact" id="contact">
-	<h2><span>Laten we </span><span>kennismaken</span></h2>
+	<h2><span>Laten we </span><span>kennismaken</span><canvas aria-hidden="true"></canvas></h2>
 	<div class="info">
 		<div>
 			<p class="text">
@@ -15,11 +15,27 @@
 	</div>
 </section>
 
+<script>
+	import '../scripts/contactTitle';
+
+	const dot = document.querySelector('.dot')!;
+
+	// De punt knippert elke keer dat de tekst in beeld komt
+	new IntersectionObserver(([entry]) => {
+		dot.classList.toggle('is-blinking', entry.isIntersecting);
+	}, { threshold: 0.6 }).observe(document.querySelector('.info')!);
+
+	// Klaar? Dan kan hij opnieuw knipperen bij hover
+	dot.addEventListener('animationend', () => dot.classList.remove('is-blinking'));
+</script>
+
 <style>
 	.contact { padding-block: 4rem 5rem; }
 
 	/* De titel groeit mee en vult bijna de hele breedte */
 	h2 {
+        position: relative;
+        touch-action: pan-y; /* met je vinger over de titel, en toch kunnen scrollen */
 		padding-block: 1rem;
 		font-size: calc((100vw - 2 * var(--pad)) * .186);
 		line-height: .92;
@@ -33,6 +49,18 @@
 			width: max-content;
 		}
 	}
+
+    /* De titel staat als code op het canvas */
+    .is-drawn { color: transparent; }
+
+    /* Hierop tekent contactTitle.ts de code en de strakke letters */
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
 
 	/* Mobiel onder elkaar, vanaf 768px de links rechts */
 	.info {
@@ -52,14 +80,14 @@
 		& .line {
 			display: block;
 		}
-
-		/* De punt knippert 5 keer, 1 seconde per keer */
-		&:hover .dot {
-			@media (prefers-reduced-motion: no-preference) {
-				animation: blink 1s step-end 5;
-			}
-		}
 	}
+
+    /* De punt knippert 5 keer, 1 seconde per keer */
+    @media (prefers-reduced-motion: no-preference) {
+        .text:hover .dot, .is-blinking {
+            animation: blink 1s step-end 5;
+        }
+    }
 
 	@keyframes blink {
 		50% { opacity: 0; }

@@ -1,6 +1,8 @@
 // De naam in de hero: puntjes vormen de letters, en onder de letters zit code.
 // In rust zie je de gewone <h1>. Alleen als er iets beweegt, tekenen we op het canvas.
 
+import { calm, clamp, drawLines, findLetters, randomSign, readLines, sizeCanvas, type Line } from './letters';
+
 // ---------- 1. Instellingen ----------
 
 const INTRO_TIME = 1500; // puntjes vormen de naam (ms)
@@ -9,19 +11,16 @@ const GUIDE_TIME = 2400; // duur daarvan (ms)
 const SOLID_TIME = 0.35; // puntjes worden strakke letters (seconden)
 const SPRING = 140; // hoe hard een puntje naar zijn plek wordt getrokken
 const FRICTION = 15; // lager = meer naveren
-const CODE = ['{', '}', '<', '>', '/', ';', '(', ')', '='];
 
 // ---------- 2. Wat we onthouden ----------
 
-interface Line { text: string; x: number; baseline: number; width: number; middle: number }
 interface Dot { homeX: number; homeY: number; startX: number; startY: number; delay: number; size: number; x: number; y: number; speedX: number; speedY: number }
 interface CodeSign { x: number; y: number; sign: string }
 
 const hero = document.querySelector<HTMLElement>('.hero')!;
 const title = hero.querySelector('h1')!;
 const canvas = hero.querySelector('canvas')!;
-const ctx = canvas.getContext('2d')!;
-const calm = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+let ctx = canvas.getContext('2d')!;
 
 let phase: 'intro' | 'guide' | 'free' = 'intro';
 let phaseStart = 0;
@@ -35,6 +34,7 @@ let font = '';
 let lines: Line[] = [];
 let dots: Dot[] = [];
 let codeSigns: CodeSign[] = [];
+let fontSize = 0;
 let dotSpace = 0; // afstand tussen de puntjes
 let codeSize = 0;
 let radius = 0; // grootte van de opening
@@ -47,60 +47,25 @@ let dotImage = new OffscreenCanvas(1, 1);
 // De opening volgt de cursor of vinger. open: 0 = dicht, 1 = helemaal open
 const opening = { x: 0, y: 0, targetX: 0, targetY: 0, open: 0, active: false };
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
-
 // ---------- 3. Voorbereiden: van letters naar puntjes ----------
 
 function prepare() {
 	const box = hero.getBoundingClientRect();
 	const style = getComputedStyle(title);
-	const fontSize = parseFloat(style.fontSize);
-	const sharpness = Math.min(devicePixelRatio, 2);
 
 	width = box.width;
 	height = box.height;
-	canvas.width = Math.round(width * sharpness);
-	canvas.height = Math.round(height * sharpness);
-	ctx.scale(sharpness, sharpness);
-
+	fontSize = parseFloat(style.fontSize);
 	font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
 	dotSpace = clamp(fontSize / 56, 1.8, 6.5);
 	codeSize = clamp(fontSize / 13, 10, 19);
 	radius = clamp(fontSize * 0.48, 52, 120);
+	lines = readLines(title, box);
+	ctx = sizeCanvas(canvas, width, height);
 
-	const isLetter = readLetters(box, fontSize);
+	const isLetter = findLetters(lines, font, box);
 	makeDots(isLetter);
 	makeCode(isLetter);
-}
-
-// Tekent de naam onzichtbaar, om te kunnen opzoeken waar letters staan
-function readLetters(box: DOMRect, fontSize: number) {
-	const w = Math.ceil(width);
-	const h = Math.ceil(height);
-	const hidden = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })!;
-	hidden.font = font;
-
-	lines = [...title.children].map((span) => {
-		// Een leeg blokje in de regel staat precies op de lijn waar de letters op staan
-		const marker = document.createElement('i');
-		marker.style.display = 'inline-block';
-		span.append(marker);
-		const baseline = Math.round(marker.getBoundingClientRect().bottom) - Math.round(box.top);
-		marker.remove();
-
-		const text = span.textContent!.trim();
-		const x = span.getBoundingClientRect().left - box.left;
-		hidden.fillText(text, x, baseline);
-		return { text, x, baseline, width: hidden.measureText(text).width, middle: baseline - fontSize * 0.3 };
-	});
-
-	const pixels = hidden.getImageData(0, 0, w, h).data;
-
-	// Elke pixel heeft vier getallen. Het vierde is de dekking: hoog = hier staat een letter
-	return (x: number, y: number) => {
-		if (x < 0 || y < 0 || x >= w || y >= h) return false;
-		return pixels[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 128;
-	};
 }
 
 function makeDots(isLetter: (x: number, y: number) => boolean) {
@@ -142,8 +107,7 @@ function makeCode(isLetter: (x: number, y: number) => boolean) {
 	codeSigns = [];
 	for (let y = codeSize / 2; y < height; y += codeSize * 1.05) {
 		for (let x = codeSize / 2; x < width; x += codeSize * 0.85) {
-			const sign = CODE[Math.floor(Math.random() * CODE.length)];
-			if (isLetter(x, y)) codeSigns.push({ x, y, sign });
+			if (isLetter(x, y)) codeSigns.push({ x, y, sign: randomSign() });
 		}
 	}
 }
@@ -179,9 +143,11 @@ function moveGuide(now: number) {
 
 	const eased = time < 0.5 ? 2 * time ** 2 : 1 - 2 * (1 - time) ** 2; // rustig begin en eind
 	const [first, second] = lines;
+	const firstMiddle = first.baseline - fontSize * 0.3;
+	const secondMiddle = second.baseline - fontSize * 0.3;
 	aimAt(
 		curve(eased, first.x - radius * 0.4, first.x + first.width * 1.1, second.x + second.width * 0.25, second.x + second.width + radius * 0.4),
-		curve(eased, first.middle, first.middle - radius * 0.3, second.middle + radius * 0.3, second.middle),
+		curve(eased, firstMiddle, firstMiddle - radius * 0.3, secondMiddle + radius * 0.3, secondMiddle),
 	);
 }
 
@@ -272,10 +238,7 @@ function readColors() {
 function drawLetters() {
 	ctx.globalAlpha = solid;
 	ctx.fillStyle = ink;
-	ctx.font = font;
-	ctx.textAlign = 'left';
-	ctx.textBaseline = 'alphabetic';
-	for (const line of lines) ctx.fillText(line.text, line.x, line.baseline);
+	drawLines(ctx, lines, font);
 	ctx.globalAlpha = 1;
 
 	// Gum de letter weg op elke plek waar het puntje weg is
