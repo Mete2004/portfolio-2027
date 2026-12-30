@@ -1,5 +1,6 @@
 <section class="hero">
 	<h1><span>Mete </span><span>Sariguney</span></h1>
+    <canvas aria-hidden="true"></canvas>
 	<div class="text">
 		<p class="role">Front-end designer & developer</p>
 		<p>Ik ontwerp en bouw websites die goed werken en leuk zijn om te gebruiken.</p>
@@ -8,6 +9,8 @@
 </section>
 
 <script>
+    import '../scripts/heroName';
+
 	const hero = document.querySelector('.hero')!;
 
 	// Is de hero bijna uit beeld, dan wordt de pagina donker
@@ -27,6 +30,8 @@
 		gap: 2rem;
 		min-height: min(100svh - 4.5rem, 38rem); /* 4.5rem is de ruimte voor de header */
 		padding: 2rem var(--pad) 3rem;
+        position: relative;
+        touch-action: pan-y; /* met je vinger over de naam, en toch kunnen scrollen */
 
 		@media (min-width: 768px) {
 			min-height: calc(100svh - 4.5rem);
@@ -50,11 +55,38 @@
 		}
 	}
 
+    /* Tijdens het bewegen staat de naam op het canvas */
+    .is-drawn h1 { color: transparent; }
+
+    /* Hierop tekent heroName.ts de puntjes en de code */
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
 	.text {
 		max-width: 26rem;
 		margin-top: clamp(.5rem, 2.5vw, 2.25rem); /* ruimte voor de staart van de g en y */
 		text-align: center;
+        position: relative; /* boven het canvas */
 	}
+
+    /* Laden: de naam wacht op de puntjes, de tekst komt erna */
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+        h1 { animation: wait 2s step-end; }
+        .text { animation: rise .7s 1.3s cubic-bezier(.2, .7, .2, 1) backwards; }
+    }
+
+    @keyframes wait {
+        from { color: transparent; }
+    }
+
+    @keyframes rise {
+        from { opacity: 0; translate: 0 12px; }
+    }
 
 	.role {
 		margin-bottom: .75rem;
