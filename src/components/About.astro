@@ -12,7 +12,7 @@ import photo from '../assets/mete.jpg';
 			formats={['avif', 'webp']}
 			alt="Portret van Mete"
 			widths={[400, 800, 1242]}
-			sizes="(min-width: 768px) 40vw, 100vw"
+			sizes="(min-width: 768px) 30vw, 75vw"
 		/>
 		<div class="text">
 			<p class="intro"><span>Ik ben Mete, front-end designer en developer.</span> Ik bedenk graag digitale oplossingen en geef ze een creatieve draai. Een website moet duidelijk zijn en voor iedereen werken, maar ook gewoon fijn zijn om te gebruiken.</p>
@@ -66,8 +66,10 @@ import photo from '../assets/mete.jpg';
 		}
 	}
 
-	/* Blijft in beeld terwijl je langs de tekst scrolt */
 	picture {
+		width: 75%;
+		margin-inline: auto;
+
 		@media (min-width: 768px) {
 			position: sticky;
 			top: 2rem;
