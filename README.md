@@ -1,43 +1,56 @@
-# Astro Starter Kit: Minimal
+# Portfolio Mete Sariguney
+
+My personal portfolio as a front-end designer & developer. A one-page website that shows who I am, how I build and what I have made.
+
+**Live:** [metesariguney.netlify.app](https://metesariguney.netlify.app)
+
+## The idea
+
+I design and I code, and the website shows both:
+
+- **Hero:** my name is made of solid letters. Move over it and you see the code behind it.
+- **Contact:** the opposite. The title is made of code and turns into solid letters.
+- **From light to dark:** the page changes color when you scroll past the hero.
+
+## Built with
+
+- [Astro](https://astro.build)
+- HTML and CSS, without a CSS framework
+- TypeScript and canvas for the animations, without an animation library
+- [Netlify](https://www.netlify.com) for hosting
+
+## How I build
+
+- **Mobile first:** the small screen is the starting point.
+- **Progressive enhancement:** the content and links also work without JavaScript.
+- **Reduced motion:** the animations are off for visitors who prefer less motion.
+- **Performance:** images in AVIF and WebP, and self-hosted fonts.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 24.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The terminal shows the address of the website, usually `http://localhost:4321`.
 
-## 🚀 Project Structure
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Starts the website locally |
+| `npm run build` | Builds the website in `dist/` |
+| `npm run preview` | Shows the built website locally |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/       photo and project screenshots
+├── components/   one component per section
+├── layouts/      the base of the page
+├── pages/        the page itself
+├── scripts/      the canvas animations
+└── styles/       colors, fonts and shared styles
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
