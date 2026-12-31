@@ -3,7 +3,7 @@
     <canvas aria-hidden="true"></canvas>
 	<div class="text">
 		<p class="role">Front-end designer & developer</p>
-		<p>Ik ontwerp en bouw websites die goed werken en leuk zijn om te gebruiken.</p>
+		<p><span>Van eerste schets tot laatste regel code:</span> ik maak websites die goed werken en je bijblijven.</p>
 		<a class="button" href="#projecten">Bekijk mijn projecten</a>
 	</div>
 </section>
@@ -71,7 +71,11 @@
 		max-width: 26rem;
 		margin-top: clamp(.5rem, 2.5vw, 2.25rem); /* ruimte voor de staart van de g en y */
 		text-align: center;
-        position: relative; /* boven het canvas */
+		text-wrap: balance; /* regels ongeveer even lang, geen los woord onderaan */
+		position: relative; /* boven het canvas */
+
+		/* Na de dubbele punt begint een nieuwe regel */
+		& span { display: block; }
 	}
 
     /* Laden: de naam wacht op de puntjes, de tekst komt erna */
