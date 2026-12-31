@@ -91,7 +91,8 @@ function moveGuide(now: number) {
 
 // Vakjes bij de cursor worden strak, de rest wordt langzaam weer code
 function moveCells(seconds: number) {
-	const reach = guide === 'playing' ? radius * 1.2 : radius;
+	// Vanzelf: nooit groter dan de regel, anders wordt op mobiel de tweede regel al strak
+	const reach = guide === 'playing' ? Math.min(radius * 1.2, capHeight * 0.7) : radius;
 	let moving = false;
 
 	for (const cell of cells) {
