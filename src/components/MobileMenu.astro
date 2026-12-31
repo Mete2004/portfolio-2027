@@ -190,7 +190,7 @@
 		z-index: 1;
 		top: .8125rem;
 		right: var(--pad);
-		color: #141412;
+		color: var(--button);
 		translate: 0 var(--from, 0px);
 	}
 
@@ -273,7 +273,7 @@
 	@starting-style {
 		dialog[open] .panel { translate: calc(100% + 98px) 0; }
 		dialog[open] .name { opacity: 0; }
-		dialog[open] .close { color: #141412; translate: 0 var(--from, 0px); }
+		dialog[open] .close { color: var(--button); translate: 0 var(--from, 0px); }
 		dialog[open] .close span:first-child { translate: 0 -4.5px; rotate: 0deg; }
 		dialog[open] .close span:last-child { translate: 0 4.5px; rotate: 0deg; }
 		dialog[open] .links li, dialog[open] .connect { translate: 4rem 0; opacity: 0; }

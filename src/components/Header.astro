@@ -14,10 +14,33 @@ import MobileMenu from './MobileMenu.astro';
 	<MobileMenu />
 </header>
 
+<script>
+	const header = document.querySelector('header')!;
+	let lastY = scrollY;
+
+	addEventListener('scroll', () => {
+		// Een iPhone veert onderaan terug, dat telt niet als omhoog scrollen
+		const bottom = document.documentElement.scrollHeight - innerHeight;
+		const y = Math.min(scrollY, bottom);
+
+		// Kleine bewegingen negeren
+		if (Math.abs(y - lastY) < 8) return;
+
+		// Naar beneden: weg. Naar boven: terug
+		header.classList.toggle('is-hidden', y > lastY && y > header.offsetHeight);
+		lastY = y;
+	}, { passive: true });
+
+	// Kom je er met Tab, dan komt de header terug in beeld
+	header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+</script>
+
 <style>
 	header {
-		position: relative;
+		position: sticky;
+		top: 0;
 		z-index: 1;
+		--button: var(--ink); /* de menuknop krijgt de tekstkleur van de pagina */
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
@@ -33,6 +56,25 @@ import MobileMenu from './MobileMenu.astro';
 			align-items: center;
 			padding-block: .8125rem;
 		}
+	}
+
+	/* De wazige achtergrond. Op een eigen laag, anders schuift het mobiele menu verkeerd dicht */
+	header::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: color-mix(in srgb, var(--bg) 72%, transparent);
+		backdrop-filter: blur(14px);
+	}
+
+	/* Naar beneden gescrold: schuif weg, maar wacht tot het mobiele menu dicht is */
+	header.is-hidden:not(:has(dialog.closing)) {
+		translate: 0 -100%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		header { transition: translate .4s cubic-bezier(.3, .7, .2, 1); }
 	}
 
 	.logo {
